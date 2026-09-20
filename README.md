@@ -1,4 +1,4 @@
-# Levi's Tech Portfolio
+# Personal Portfolio
 
 A responsive personal portfolio built with React and Vite. The site includes a Home page, About Me page, Projects page, Education page, Services page, and Contact page.
 
