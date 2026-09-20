@@ -34,6 +34,7 @@ export default function Home() {
 				<div className="hero-visual">
 					<div className="portrait-halo" />
 					<div className="portrait-frame">
+						{/* The portrait is kept separate from the layout so it can be replaced easily. */}
 						<img src={portrait} alt="Portrait of Levi Tezempa" />
 					</div>
 					<div className="floating-card floating-card-top">

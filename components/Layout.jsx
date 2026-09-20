@@ -8,6 +8,7 @@ export default function Layout() {
                 <img src="/logo.png" alt="" />
                 <span>LEVI&apos;S <b>TECH</b></span>
             </Link>
+            {/* These links keep all six portfolio pages available from every route. */}
             <nav className="site-nav" aria-label="Main navigation">
                 <Link to="/">Home</Link>
                 <Link to="/about">About</Link>
