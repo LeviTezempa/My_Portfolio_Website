@@ -3,13 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()], 
+  plugins: [react()],
   build: {
     manifest: true,
-    rollupOptions: {
-      input: "./src/main.jsx",
-    },
   },
-  
-
 });
