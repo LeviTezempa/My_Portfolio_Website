@@ -6,7 +6,7 @@ export default function Home() {
 		<main className="home">
 			<section className="hero" aria-labelledby="hero-title">
 				<div className="hero-copy">
-					<p className="eyebrow">SOFTWARE ENGINEERING &amp; AI</p>
+					<p className="eyebrow">SOFTWARE ENGINEERING IN AI</p>
 					<h1 id="hero-title">
 						Building digital
 						<span>experiences</span>
