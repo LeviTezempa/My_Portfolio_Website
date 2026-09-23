@@ -11,7 +11,7 @@ const MainRouter = () => {
     return (
         <div>
             <Layout />
-            {/* Keeping the page routes together makes every portfolio section easy to find. */}
+            // Keeping the page routes together makes every portfolio section easy to find
             <Routes>
                 <Route exact path = "/" element={<Home />} />
                 <Route exact path = "/about" element={<About />} />

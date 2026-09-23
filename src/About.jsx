@@ -1,11 +1,11 @@
 
-import portrait from '../me.png';
+import portrait from '../me.png';   
 
 export default function About(){
     return (
         <main className="content-page about-page">
             <h1>About Me</h1>
-            <div className="about-layout">
+            <div className="about-layout">        // passed my imported image here
                 <img className="about-portrait" src={portrait} alt="Portrait of Levi Tezempa" />
                 <div>
                     <p className="lead">I'm Levi Tezempa, a Software Engineering student specializing in Artificial Intelligence and modern web development.</p>
@@ -20,8 +20,8 @@ export default function About(){
                 through real projects, continuous learning, and practical experience.
             </p>
                     <a className="button button-primary" href="/Levi_Tezempa_Resume.pdf" 
-               target="_blank" 
-               rel="noopener noreferrer">
+               target="_blank"  
+               rel="noopener noreferrer"> // A button linked to my resume 
                 View My Resume
             </a>
                 </div>

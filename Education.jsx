@@ -1,4 +1,5 @@
-
+// Created a constant education to pass in my id, school, program
+// years, location and description
 const education = [
   {
     id: 1,

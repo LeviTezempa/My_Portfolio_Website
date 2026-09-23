@@ -1,3 +1,5 @@
+// Created a constant for my services to pass in my info such as id, title
+// description
 const services = [
   {
     id: 1,
