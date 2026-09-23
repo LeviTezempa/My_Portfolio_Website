@@ -1,26 +1,45 @@
 # Levi's Portfolio
 
-A responsive personal portfolio built with React and Vite. The site includes a Home page, About Me page, Projects page, Education page, Services page, and Contact page.
+A responsive personal portfolio built with React and Vite. The site gives visitors
+a place to learn about my background, education, services, projects, and ways to
+get in touch.
 
-## Run locally
+## Features
+
+- Responsive, easy-to-navigate layout
+- Home, About, Education, Projects, Services, and Contact pages
+- Client-side navigation with React Router
+- Portfolio content and project work presented in a clean, professional UI
+
+## Tech Stack
+
+- React 19
+- React Router
+- Vite
+- JavaScript, HTML, and CSS
+
+## Run Locally
+
+From the `client` directory:
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Validate the project
+Open the local URL shown by Vite in your browser.
+
+## Available Scripts
 
 ```bash
-npm run lint
-npm run build
+npm run dev      # Start the development server
+npm run lint     # Check the project with ESLint
+npm run build    # Create a production build
+npm run preview  # Preview the production build locally
 ```
 
-## Deploy with Vercel
+## Deployment
 
-1. Import this repository into Vercel.
-2. Set the project root to `client` if the repository contains a parent folder.
-3. Use `npm run build` as the build command.
-4. Use `dist` as the output directory.
-
-Vercel detects this Vite project automatically when the project root is set to the folder containing `package.json`.
+This project can be deployed with Vercel. Set the project root to the directory
+containing `package.json`, use `npm run build` as the build command, and use
+`dist` as the output directory.
