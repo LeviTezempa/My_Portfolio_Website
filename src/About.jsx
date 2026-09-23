@@ -8,7 +8,7 @@ export default function About(){
             <div className="about-layout">
                 <img className="about-portrait" src={portrait} alt="Portrait of Levi Tezempa" />
                 <div>
-                    <p className="lead">I&apos;m Levi Tezempa, a Software Engineering student specializing in Artificial Intelligence and modern web development.</p>
+                    <p className="lead">I'm Levi Tezempa, a Software Engineering student specializing in Artificial Intelligence and modern web development.</p>
             <p>
                 I enjoy building clean, functional 
                 interfaces and learning how technology can solve real problems. 

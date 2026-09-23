@@ -21,7 +21,7 @@ export default function Contact() {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        // This form is ready to connect to a backend later; for now, return visitors to Home.
+        
         navigate('/');
     };
 
@@ -32,7 +32,7 @@ export default function Contact() {
                 <aside className="contact-panel">
                     <p className="eyebrow">GET IN TOUCH</p>
                     <h2>Have a project or opportunity in mind?</h2>
-                    <p>I&apos;m always open to discussing thoughtful digital products, software engineering opportunities, and creative collaborations.</p>
+                    <p>I'm always open to discussing thoughtful digital products, software engineering opportunities, and creative collaborations.</p>
                     <dl>
                         <div><dt>Location</dt><dd>Markham, Ontario</dd></div>
                         <div><dt>Email</dt><dd>Provided in the resume</dd></div>
