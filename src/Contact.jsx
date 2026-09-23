@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function Contact() {
-    // hooks to direct user to a different page
+    {/** hooks to direct user to a different page */}
     const navigate = useNavigate();
     
-    // State to hold and track all the form text
+   {/**State to hold and track all the form text */}
     const [formData, setFormData] = useState({
         firstName: '',
         lastName: '',

@@ -35,8 +35,8 @@ export default function Project() {
             </p>
             {projects.map((project) => (
                 <article className="project-card" key={project.id}>
-                           // my project image  
-                    <img src={project.image} alt={project.name} /> // my project name
+                           {/*my project image */} 
+                    <img src={project.image} alt={project.name} /> {/*my project name*/}
                     <div className="project-card-copy">
                         <h2>{project.name}</h2>
                         <p>{project.description}</p>

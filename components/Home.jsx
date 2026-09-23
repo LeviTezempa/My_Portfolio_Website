@@ -13,7 +13,7 @@ function useTypewriter(words, typingSpeed = 90, pause = 1500) {
 	useEffect(() => {
 		const currentWord = words[wordIndex];
 
-		// After typing full word, pause the continue to the next
+		{/*After typing full word, pause the continue to the next*/}
 		if (text === currentWord) {
 			const nextWordTimer = setTimeout(() => {
 				setWordIndex((index) => (index + 1) % words.length);
@@ -22,7 +22,7 @@ function useTypewriter(words, typingSpeed = 90, pause = 1500) {
 			return () => clearTimeout(nextWordTimer);
 		}
 
-		// Adds the next letter of the word after the specified typing speed delay
+		{/**Adds the next letter of the word after the specified typing speed delay*/}
 		const timer = setTimeout(() => {
 			setText(currentWord.slice(0, text.length + 1));
 		}, typingSpeed);
@@ -33,7 +33,7 @@ function useTypewriter(words, typingSpeed = 90, pause = 1500) {
 	return text;
 }
 
-// UI Component element that floats badge around the portrait image via CSS animation
+{/**UI Component element that floats badge around the portrait image via CSS animation */}
 function FloatingBadge({ icon, label, className, delay }) {
 	return (
 		<div className={`floating-badge ${className}`} style={{ animationDelay: delay }}>
@@ -44,7 +44,7 @@ function FloatingBadge({ icon, label, className, delay }) {
 }
 
 export default function Home() {
-	// Call custom typewriter hook to get the currently typed out text
+	{/**Call custom typewriter hook to get the currently typed out text  */}
 	const typedRole = useTypewriter(roles);
 
 	return (
@@ -80,8 +80,7 @@ export default function Home() {
 						<span>Open to opportunities</span>
 					</div>
 				</div>
-                // Right side visual elements, portrait, and floating badges
-				<div className="hero-visual">
+				<div className="hero-visual">  
 					<div className="portrait-halo" />
 					<div className="portrait-frame">
 						<img src={portrait} alt="Portrait of Levi Tezempa" />
