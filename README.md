@@ -40,6 +40,6 @@ npm run preview  # Preview the production build locally
 
 ## Deployment
 
-This project can be deployed with Vercel. Set the project root to the directory
-containing `package.json`, use `npm run build` as the build command, and use
-`dist` as the output directory.
+This project is configured for Netlify. Set the project root to the directory
+containing `package.json`. Netlify will use `npm run build` as the build command
+and `dist` as the publish directory from `netlify.toml`.
