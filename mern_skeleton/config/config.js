@@ -1,4 +1,4 @@
-
+import "dotenv/config";
 import { randomBytes } from 'crypto';
 
 const env = process.env.NODE_ENV || 'development';
@@ -9,11 +9,23 @@ const jwtSecret =
 if (!jwtSecret) {
   throw new Error('JWT_SECRET must be set outside development');
 }
+if (env !== 'development' && jwtSecret.length < 32) {
+  throw new Error('JWT_SECRET must be at least 32 characters outside development');
+}
+
+const clientOrigins = (
+  process.env.CLIENT_ORIGIN ||
+  (env === 'development' ? 'http://localhost:5173' : '')
+)
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const config = {
   env,
-  port: process.env.PORT || 5000,
+  port: Number(process.env.PORT || 5000),
   jwtSecret,
+  clientOrigins,
   mongoUri: process.env.MONGODB_URI ||
     process.env.MONGO_HOST ||
     'mongodb://' + (process.env.IP || 'localhost') + ':' +

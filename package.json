@@ -1,13 +1,10 @@
 {
-  "dependencies": {
-    "mongoose": "^9.10.3"
-  },
-
+  "name": "portfolio-website",
+  "private": true,
   "scripts": {
-  "server": "nodemon server.js",
-  "client": "npm run dev --prefix client",
-  "dev": "concurrently \"npm run server\" \"npm run client\""
-}
-
+    "dev": "npm --prefix mern_skeleton run dev",
+    "server": "npm --prefix mern_skeleton run server",
+    "client": "npm --prefix mern_skeleton run client"
+  }
 }
 

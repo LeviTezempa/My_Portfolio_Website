@@ -4,7 +4,8 @@ import errorHandler from "./error.controller.js";
 
 
 const create = async (req, res) => {
-  const user = new User(req.body);
+  const { name, email, password } = req.body;
+  const user = new User({ name, email, password, role: "user" });
   try {
     await user.save();
     return res.status(200).json({
@@ -35,7 +36,7 @@ const userByID = async (req, res, next, id) => {
       });
     req.profile = user;
     next();
-  } catch (err) {
+  } catch {
     return res.status(400).json({
       error: "Could not retrieve user",
     });
@@ -49,7 +50,9 @@ const read = (req, res) => {
 const update = async (req, res) => {
   try {
     let user = req.profile;
-    user = extend(user, req.body);
+    const allowed = (({ name, email, password }) => ({ name, email, password }))(req.body);
+    delete allowed.password;
+    user = extend(user, allowed);
     user.updated = Date.now();
     await user.save();
     user.hashed_password = undefined;

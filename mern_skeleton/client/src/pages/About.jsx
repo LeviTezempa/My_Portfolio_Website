@@ -1,5 +1,5 @@
 
-import portrait from '../me.png';   
+import portrait from '../../me.png';
 
 export default function About(){
     return (

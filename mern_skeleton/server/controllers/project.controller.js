@@ -19,7 +19,7 @@ const create = async (req, res) => {
 
 const list = async (req, res) => {
   try {
-    let projects = await Project.find().select('title firstname lastname email completion description');
+    let projects = await Project.find();
     res.json(projects);
   } catch (err) {
     return res.status(400).json({
@@ -35,7 +35,7 @@ const projectByID = async (req, res, next, id) => {
       return res.status(404).json({ error: "Project not found" });
     req.profile = project;
     next();
-  } catch (err) {
+  } catch {
     return res.status(400).json({ error: "Could not retrieve project" });
   }
 };

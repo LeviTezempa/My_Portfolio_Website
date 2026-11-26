@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import portrait from '../me.png';
-import SocialLinks from '../src/Link';
+import portrait from '../../me.png';
+import SocialLinks from '../components/SocialLinks.jsx';
 // My text array that are rotating
 const roles = ['AI Development', 'Web Development', 'Software Engineering'];
 

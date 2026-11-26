@@ -21,7 +21,7 @@ const create = async (req, res) => {
 // List all contacts
 const list = async (req, res) => {
   try {
-    let contacts = await Contact.find().select('firstname lastname email');
+    let contacts = await Contact.find().select('firstname lastname email phone message');
     res.json(contacts);
   } catch (err) {
     return res.status(400).json({
@@ -38,7 +38,7 @@ const contactByID = async (req, res, next, id) => {
       return res.status(404).json({ error: "Contact not found" });
     req.profile = contact;
     next();
-  } catch (err) {
+  } catch {
     return res.status(400).json({ error: "Could not retrieve contact" });
   }
 };

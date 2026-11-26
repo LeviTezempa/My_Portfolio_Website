@@ -1,12 +1,7 @@
-// Import React hooks to managing page and state navigation
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { submitContact } from '../lib/api.js';
 
 export default function Contact() {
-    {/** hooks to direct user to a different page */}
-    const navigate = useNavigate();
-    
-   {/**State to hold and track all the form text */}
     const [formData, setFormData] = useState({
         firstName: '',
         lastName: '',
@@ -14,6 +9,8 @@ export default function Contact() {
         email: '',
         message: ''
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [feedback, setFeedback] = useState({ type: '', message: '' });
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -23,10 +20,35 @@ export default function Contact() {
         }));
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        
-        navigate('/');
+        setIsSubmitting(true);
+        setFeedback({ type: '', message: '' });
+
+        try {
+            await submitContact({
+                firstname: formData.firstName.trim(),
+                lastname: formData.lastName.trim(),
+                phone: formData.phone.trim(),
+                email: formData.email.trim(),
+                message: formData.message.trim()
+            });
+            setFormData({
+                firstName: '',
+                lastName: '',
+                phone: '',
+                email: '',
+                message: ''
+            });
+            setFeedback({
+                type: 'success',
+                message: 'Thanks for reaching out. Your message has been sent.'
+            });
+        } catch (error) {
+            setFeedback({ type: 'error', message: error.message });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -43,6 +65,11 @@ export default function Contact() {
                     </dl>
                 </aside>
                 <form onSubmit={handleSubmit}>
+                    {feedback.message && (
+                        <p className={`form-feedback ${feedback.type}`} role={feedback.type === 'error' ? 'alert' : 'status'}>
+                            {feedback.message}
+                        </p>
+                    )}
                     <div className="form-row">
                         <label htmlFor="firstName">First Name</label>
                         <input type="text" id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} required />
@@ -76,7 +103,9 @@ export default function Contact() {
                             required
                         />
                     </div>
-                    <button className="button button-primary" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+                    <button className="button button-primary" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Sending...' : 'Send Message'} <span aria-hidden="true">↗</span>
+                    </button>
                 </form>
             </div>
         </main>

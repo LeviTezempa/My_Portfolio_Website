@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import config from '../../config/config.js';
 
-const authMiddleware = (req, res, next) => {
+export const authMiddleware = (req, res, next) => {
   const token = req.get('authorization')?.match(/^Bearer\s+(\S+)$/i)?.[1];
   if (!token) {
     return res.status(401).json({ error: 'Authentication required' });
@@ -21,6 +21,13 @@ const authMiddleware = (req, res, next) => {
   } catch {
     return res.status(401).json({ error: 'Token is invalid or expired' });
   }
+};
+
+export const hasAdminRole = (req, res, next) => {
+  if (!req.auth || req.auth.role !== 'admin') {
+    return res.status(403).json({ error: 'Access denied: Admin access required' });
+  }
+  return next();
 };
 
 export default authMiddleware;

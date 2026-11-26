@@ -1,24 +1,30 @@
 import config from "./config/config.js";
 import app from "./server/express.js";
 import mongoose from "mongoose";
-mongoose.Promise = global.Promise;
-mongoose
-  .connect(config.mongoUri)
-  .then(() => {
-    console.log("Connected to the database!");
-  })
-  .catch((err) => {
-    console.error("Unable to connect to database:", err.message);
-  });
 mongoose.connection.on("error", (err) => {
   console.error(`Database connection error:`, err.message);
 });
 app.get("/", (req, res) => {
   res.send("Welcome to My Portfolio Backend");
 });
-app.listen(config.port, (err) => {
-  if (err) {
-    console.log(err);
+const startServer = async () => {
+  try {
+    await mongoose.connect(config.mongoUri);
+  } catch (err) {
+    console.error("Unable to connect to database:", err.message);
+    process.exitCode = 1;
+    return;
   }
-  console.info("Server started on port %s.", config.port);
-});
+
+  console.log(`Connected to MongoDB: ${mongoose.connection.name}`);
+  const server = app.listen(config.port, () => {
+    console.info("Server started on port %s.", config.port);
+  });
+  server.once("error", async (err) => {
+    console.error("Unable to start server:", err.message);
+    await mongoose.disconnect();
+    process.exitCode = 1;
+  });
+};
+
+startServer();

@@ -13,6 +13,8 @@ a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 #root { min-height: 100svh; overflow: hidden; }
+.app-shell.entry-active { height: 100svh; overflow: hidden; }
+.site-content.entry-background { height: 100%; overflow: hidden; }
 
 .site-header {
   align-items: center;
@@ -28,10 +30,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand img { height: 42px; width: 42px; }
 .brand b { color: #60b9ff; font-weight: 700; }
 .site-nav { display: flex; gap: clamp(20px, 3vw, 48px); margin-left: 10%; }
-.site-nav a, .header-contact { color: #9099ab; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; transition: color .2s ease; }
-.site-nav a:hover, .header-contact:hover { color: #fff; }
-.header-contact { border-bottom: 1px solid #60b9ff; color: #f5f7fb; padding-bottom: 8px; }
-.header-contact span { color: #60b9ff; font-size: 16px; margin-left: 8px; }
+.site-nav a { color: #9099ab; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; transition: color .2s ease; }
+.site-nav a:hover { color: #fff; }
 
 .home { margin: 0 auto; max-width: 1240px; padding: 0 5vw 40px; }
 .hero { align-items: center; display: grid; gap: 5vw; grid-template-columns: minmax(0, 1fr) minmax(340px, .85fr); min-height: calc(100svh - 98px); }
@@ -94,7 +94,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .about-page .lead { color: #f0f3f8; font-size: 22px; line-height: 1.4; }
 .about-page .button { margin-top: 10px; }
 .education-card { border-top: 1px solid #263143; padding: 27px 0; }
+.education-card-heading { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
 .education-card h2 { color: #f0f3f8; font-size: 24px; font-weight: 500; margin: 0 0 8px; }
+.education-card-heading h2 { margin-bottom: 0; }
+.education-manage-button { flex: none; padding: 10px 12px; }
 .education-card p { color: #909bad; line-height: 1.7; margin: 7px 0; }
 .education-card .education-program { color: #60b9ff; font-size: 15px; }
 .education-card strong, .project-card strong { color: #dfe5ef; font-weight: 500; }
@@ -126,10 +129,61 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .form-row input:focus, .form-row textarea:focus { border-color: #60b9ff; }
 .form-row textarea { min-height: 135px; resize: vertical; }
 .contact-page form .button { border: 0; cursor: pointer; justify-content: center; margin-top: 4px; }
+.contact-page form .button:disabled { cursor: wait; opacity: .7; }
+.form-feedback { color: #b8c2d2; font-size: 13px; line-height: 1.6; }
+.form-feedback.success { color: #55d695; }
+.form-feedback.error { color: #ff8c8c; }
+.header-auth-button { background: transparent; border: 0; color: #9099ab; cursor: pointer; font: inherit; font-size: 12px; letter-spacing: .06em; padding: 0; text-transform: uppercase; }
+.header-auth-button:hover { color: #fff; }
+.header-feedback { margin: 0 auto; max-width: 1100px; padding: 0 5vw; }
+.entry-background { filter: blur(7px); pointer-events: none; user-select: none; }
+.entry-overlay { align-items: center; background: rgba(3, 6, 12, .48); display: flex; inset: 0; justify-content: center; overflow: hidden; padding: 20px; position: fixed; z-index: 10; }
+.entry-dialog { background: rgba(8, 11, 18, .97); border: 1px solid #263143; border-radius: 8px; box-shadow: 0 24px 90px rgba(0, 0, 0, .55); margin: auto 0; max-width: 520px; width: 100%; }
+.entry-dialog .content-page { margin: 0; max-width: none; padding: 22px 28px 8px; }
+.entry-dialog .content-page > h1 { font-size: clamp(2rem, 5vw, 2.7rem); margin-bottom: 8px; }
+.entry-dialog .auth-page > p { line-height: 1.5; margin: 0 0 14px; }
+.entry-dialog .data-form { background: transparent; border: 0; gap: 10px; max-width: none; padding: 0; }
+.entry-dialog .data-form .form-row { gap: 6px; }
+.entry-dialog .data-form .form-row input { background: #0b111c; padding: 10px 12px; }
+.entry-dialog .data-form .button { padding: 12px 16px; }
+.entry-form-options { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+.entry-form-options > p { line-height: 1.4; margin: 0; }
+.entry-form-options a { color: #60b9ff; }
+.entry-form-options a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.entry-guest-button { background: transparent; border: 1px solid #2b394d; border-radius: 4px; color: #b8c2d2; cursor: pointer; flex: none; font: inherit; font-size: 12px; padding: 8px 10px; white-space: nowrap; }
+.entry-guest-button:hover { border-color: #60b9ff; color: #60b9ff; }
+.auth-page { align-items: center; display: flex; flex-direction: column; text-align: center; }
+.auth-page > p { color: #9ba4b6; line-height: 1.7; max-width: 620px; text-align: center; width: 100%; }
+.auth-page .data-form { text-align: left; width: min(100%, 620px); }
+.data-form { background: #111925; border: 1px solid #202c3d; display: grid; gap: 18px; max-width: 620px; padding: 28px; }
+.data-form > p { margin: 0; }
+.data-form .form-row input, .data-form .form-row textarea { width: 100%; }
+.data-form > p a { color: #60b9ff; }
+.data-form .button { border: 0; cursor: pointer; justify-content: center; }
+.data-form .button:disabled { cursor: wait; opacity: .7; }
+.admin-page { max-width: 1000px; text-align: center; }
+.admin-page > h1 { margin-bottom: 12px; }
+.admin-page > p { margin-left: auto; margin-right: auto; }
+.admin-nav, .admin-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
+.admin-nav { border-bottom: 1px solid #263143; justify-content: center; margin: 28px 0; padding-bottom: 18px; }
+.admin-nav a { color: #60b9ff; font-size: 13px; }
+.admin-section { border-top: 1px solid #263143; padding: 38px 0; scroll-margin-top: 30px; }
+.admin-section-heading { align-items: center; display: flex; gap: 18px; justify-content: center; margin-bottom: 22px; text-align: center; }
+.admin-section-heading h2 { color: #f0f3f8; font-size: 30px; font-weight: 500; margin: 0; }
+.admin-section-heading .eyebrow { margin-bottom: 8px; }
+.admin-section-heading > span { color: #909bad; font-size: 13px; }
+.admin-form { margin: 0 auto 28px; text-align: left; }
+.admin-form h3, .admin-record h3 { color: #f0f3f8; font-size: 17px; font-weight: 500; margin: 0; }
+.admin-form .button-secondary, .admin-record .button-secondary { background: transparent; border: 1px solid #465265; border-radius: 4px; color: #d7dce6; cursor: pointer; justify-content: center; min-width: 88px; padding: 11px 16px; }
+.admin-form .button-secondary:hover, .admin-record .button-secondary:hover { border-color: #60b9ff; color: #60b9ff; }
+.button-danger { background: #49252d; border: 1px solid #83414c; color: #ffdce0; cursor: pointer; }
+.admin-record-list { display: grid; gap: 12px; }
+.admin-record { align-items: center; background: #111925; border: 1px solid #202c3d; display: flex; gap: 20px; justify-content: space-between; padding: 18px; }
+.admin-record p { color: #909bad; font-size: 13px; line-height: 1.6; margin: 8px 0 0; overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {
   .site-header { flex-wrap: wrap; padding: 20px 6vw; }
-  .site-nav { display: flex; gap: 16px; justify-content: center; margin: 16px 0 0; order: 3; width: 100%; }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 16px 0 0; order: 3; width: 100%; }
   .site-nav a { font-size: 10px; }
   .home { padding: 0 6vw 30px; }
   .hero { display: flex; flex-direction: column; gap: 0; min-height: auto; }
@@ -149,4 +203,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .about-portrait { max-height: 430px; }
   .services-grid { grid-template-columns: 1fr; }
   .project-card img { max-height: 270px; }
+  .admin-record { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .entry-dialog .content-page { padding: 20px 20px 8px; }
+}
+
+@media (max-width: 760px) {
+  .entry-overlay { padding: 14px 0; }
+  .entry-dialog { max-width: none; }
+}
+
+@media (max-width: 380px) {
+  .entry-form-options { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+@media (max-height: 600px) {
+  .entry-overlay { padding: 12px 0; }
+  .entry-dialog .content-page { padding: 16px 24px 6px; }
+  .entry-dialog .content-page > h1 { font-size: 1.8rem; margin-bottom: 6px; }
+  .entry-dialog .auth-page > p { font-size: 12px; line-height: 1.4; margin-bottom: 10px; }
+  .entry-dialog .data-form { gap: 8px; }
+  .entry-dialog .data-form .form-row { gap: 4px; }
+  .entry-dialog .data-form .form-row input { padding: 8px 10px; }
+  .entry-dialog .data-form .button { padding: 10px 16px; }
+  .entry-guest-button { padding: 7px 9px; }
 }

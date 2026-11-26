@@ -19,7 +19,7 @@ const create = async (req, res) => {
 
 const list = async (req, res) => {
   try {
-    let educations = await Education.find().select('title firstname lastname email completion description');
+    let educations = await Education.find().sort({ order: 1, _id: 1 });
     res.json(educations);
   } catch (err) {
     return res.status(400).json({
@@ -39,7 +39,7 @@ const educationByID = async (req, res, next, id) => {
     }
     req.profile = education;
     next();
-  } catch (err) {
+  } catch {
     return res.status(400).json({
       error: "Could not retrieve qualification"
     });

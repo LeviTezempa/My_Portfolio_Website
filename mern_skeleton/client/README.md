@@ -6,10 +6,11 @@ get in touch.
 
 ## Features
 
-- Responsive, easy-to-navigate layout
-- Home, About, Education, Projects, Services, and Contact pages
+- Portfolio pages backed by the projects, qualifications, and services APIs
+- Contact form submissions saved through the contacts API
+- User registration and sign-in
+- Role-protected admin dashboard with CRUD forms for projects, education, services, and contact messages
 - Client-side navigation with React Router
-- Portfolio content and project work presented in a clean, professional UI
 
 ## Tech Stack
 
@@ -18,31 +19,48 @@ get in touch.
 - Vite
 - JavaScript, HTML, and CSS
 
-## Run Locally
+## Run the Full Stack Locally
 
-From the `client` directory:
+From `mern_skeleton`:
 
 ```bash
 npm install
+npm --prefix client install
+```
+
+Copy `.env.example` to `.env`, configure MongoDB and the admin credentials, then seed the admin account and start both applications:
+
+```bash
+npm run seed:admin
+npm run seed:portfolio
 npm run dev
 ```
 
-Open the local URL shown by Vite in your browser.
+The portfolio seed inserts missing default projects, education records, and
+services without overwriting existing entries.
+The backend seed scripts are kept in `server/seeds/`.
+
+Open the Vite URL (normally `http://localhost:5173`). The Vite development server proxies API calls to the backend on port `5000`.
+
+New registrations are assigned the `user` role. Sign in with the seeded admin account to see the Admin link and manage projects, education records, services, and contact messages. Regular users can view portfolio pages but cannot access admin operations.
 
 ## Available Scripts
 
 ```bash
-npm run dev      # Start the development server
-npm run lint     # Check the project with ESLint
-npm run build    # Create a production build
-npm run preview  # Preview the production build locally
+npm run dev           # Start both applications
+npm run server        # Start the backend only
+npm run client        # Start the frontend only
+npm run lint          # Lint backend and frontend
+npm run lint:server   # Lint backend only
+npm run lint:client   # Lint frontend only
+npm run seed:portfolio # Seed missing default portfolio content
+npm run test          # Run backend tests
+npm run build         # Build the frontend
 ```
+
 
 ## Deployment
 
-This project is configured for Vercel. Set the project root to the directory
-containing `package.json`. Vercel will use `npm run build` as the build command
-and `dist` as the output directory from `vercel.json`.
+When deploying the frontend and backend on separate hosts, set `VITE_API_BASE_URL` in the frontend environment to the backend origin. Set `CLIENT_ORIGIN` in the backend environment to the frontend origin, and configure the production `JWT_SECRET`.
 
-The project also includes the equivalent Netlify configuration in
-`netlify.toml`.
+The Vercel and Netlify configurations include client-side route fallbacks. The frontend API base URL must point to a deployed backend; the local Vite proxy is development-only.
