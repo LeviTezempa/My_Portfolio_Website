@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "server": "nodemon ./server.js",
+    "start": "node ./server.js",
     "client": "vite --config client/vite.config.js client",
     "build": "vite build --config client/vite.config.js client",
     "lint": "npm run lint:server && npm run lint:client",

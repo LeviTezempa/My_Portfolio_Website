@@ -59,8 +59,46 @@ npm run build         # Build the frontend
 ```
 
 
-## Deployment
+## Deploy to Render
 
-When deploying the frontend and backend on separate hosts, set `VITE_API_BASE_URL` in the frontend environment to the backend origin. Set `CLIENT_ORIGIN` in the backend environment to the frontend origin, and configure the production `JWT_SECRET`.
+The repository-root `render.yaml` configures one Render Node web service. It
+builds the Vite client and serves the frontend and API from the same origin, so
+no separate frontend service or production CORS configuration is needed.
 
-The Vercel and Netlify configurations include client-side route fallbacks. The frontend API base URL must point to a deployed backend; the local Vite proxy is development-only.
+1. Create a MongoDB database (for example, MongoDB Atlas) and copy its connection
+   string. Ensure the database user has access and Atlas network access permits
+   connections from your Render service. For a restricted Atlas IP allowlist,
+   add the outbound IP ranges shown under your Render service's **Connect >
+   Outbound**; avoid allowing all IPs unless you knowingly accept that exposure.
+2. Push this repository, including `render.yaml`, to GitHub.
+3. In Render, choose **New > Blueprint**, connect the repository, and apply the
+   Blueprint. When prompted, provide `MONGODB_URI`; Render generates
+   `JWT_SECRET`.
+4. Seed the admin account and default portfolio content once. Paid Render web
+   services can use the Render Shell:
+
+   ```sh
+   read -rsp "Admin password: " ADMIN_PASSWORD; echo
+   export ADMIN_EMAIL=your-admin-email@example.com
+   export ADMIN_PASSWORD
+   npm run seed:admin
+   unset ADMIN_PASSWORD
+   npm run seed:portfolio
+   ```
+
+   Free Render services do not provide Shell access. Instead, run these scripts
+   from your local `mern_skeleton` directory with your production MongoDB URI,
+   `JWT_SECRET`, and admin credentials set in your untracked `.env`. Allow your
+   current IP in Atlas while seeding, then remove that temporary allowlist entry.
+   Keep credentials private. The portfolio seed can be rerun safely; only rerun
+   the admin seed when you intend to set or reset the admin password.
+
+Render supplies `PORT`; the server binds to it. Production startup requires
+`MONGODB_URI` and a `JWT_SECRET` of at least 32 characters. For a separate
+frontend host, set `VITE_API_BASE_URL` at build time and set the backend's
+`CLIENT_ORIGIN` to the frontend origin.
+
+The Blueprint uses Render's Free plan to avoid unexpected charges. Free web
+services spin down after inactivity, so the first request can take about a
+minute to wake up. Use a paid instance if you need always-on or production
+availability.

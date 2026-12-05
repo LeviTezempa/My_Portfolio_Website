@@ -21,16 +21,24 @@ const clientOrigins = (
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const mongoUri = process.env.MONGODB_URI ||
+  (env === 'development'
+    ? process.env.MONGO_HOST ||
+      'mongodb://' + (process.env.IP || 'localhost') + ':' +
+      (process.env.MONGO_PORT || '27017') +
+      '/mernproject'
+    : undefined);
+
+if (!mongoUri) {
+  throw new Error('MONGODB_URI must be set outside development');
+}
+
 const config = {
   env,
   port: Number(process.env.PORT || 5000),
   jwtSecret,
   clientOrigins,
-  mongoUri: process.env.MONGODB_URI ||
-    process.env.MONGO_HOST ||
-    'mongodb://' + (process.env.IP || 'localhost') + ':' +
-    (process.env.MONGO_PORT || '27017') +
-    '/mernproject'
+  mongoUri
 };
 
 export default config;

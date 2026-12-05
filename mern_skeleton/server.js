@@ -4,9 +4,6 @@ import mongoose from "mongoose";
 mongoose.connection.on("error", (err) => {
   console.error(`Database connection error:`, err.message);
 });
-app.get("/", (req, res) => {
-  res.send("Welcome to My Portfolio Backend");
-});
 const startServer = async () => {
   try {
     await mongoose.connect(config.mongoUri);
