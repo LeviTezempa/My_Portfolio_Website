@@ -10,7 +10,4 @@ export default defineConfig({
       '/auth': 'http://localhost:5000',
     },
   },
-  build: {
-    manifest: true,
-  },
 });
