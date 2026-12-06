@@ -8,6 +8,7 @@
     "server": "nodemon ./server.js",
     "start": "node ./server.js",
     "client": "vite --config client/vite.config.js client",
+    "client:cypress": "vite --config client/vite.config.js client --host 127.0.0.1 --port 5174 --strictPort",
     "build": "vite build --config client/vite.config.js client",
     "lint": "npm run lint:server && npm run lint:client",
     "lint:client": "npm --prefix client run lint",
@@ -15,8 +16,10 @@
     "seed:admin": "node ./server/seeds/seedAdmin.js",
     "seed:portfolio": "node ./server/seeds/seedPortfolioDefaults.js",
     "test": "node --test",
-    "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:open": "start-server-and-test client:cypress http://127.0.0.1:5174 cypress:open:ui",
+    "cypress:open:ui": "cypress open",
+    "cypress:run": "start-server-and-test client:cypress http://127.0.0.1:5174 cypress:run:spec",
+    "cypress:run:spec": "cypress run"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -44,6 +47,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "nodemon": "^3.1.10",
+    "start-server-and-test": "^3.0.13",
     "vite": "^7.1.2"
   }
 }

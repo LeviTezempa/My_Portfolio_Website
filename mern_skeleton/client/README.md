@@ -46,22 +46,20 @@ New registrations are assigned the `user` role. Sign in with the seeded admin ac
 
 ## Run Cypress End-to-End Tests
 
-From `mern_skeleton`, start the frontend in one terminal:
-
-```bash
-npm run client
-```
-
-In another terminal, run the Cypress test:
+From `mern_skeleton`, run:
 
 ```bash
 npm run cypress:run
 ```
 
-The test visits the portfolio as a guest, checks the main pages, and submits a
-contact message against mocked API responses. Cypress saves the screenshot and
-video under `cypress/screenshots/` and `cypress/videos`. Run
-`npm run cypress:open` to use the interactive runner.
+The command starts the frontend, waits for it to be ready, runs the test, and
+stops the frontend afterward. The test visits the portfolio as a guest, checks
+the main pages, and submits a contact message against mocked API responses.
+Cypress uses port `5174`, so a separate development server on port `5173` can
+remain running.
+Cypress saves the screenshot and video under `cypress/screenshots/` and
+`cypress/videos`. Run `npm run cypress:open` to use the interactive runner;
+it also starts the frontend automatically.
 
 ## Available Scripts
 
