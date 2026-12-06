@@ -127,6 +127,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .form-row label { color: #cbd3df; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .form-row input, .form-row textarea { background: #111925; border: 1px solid #2b394d; border-radius: 0; color: #f4f7fb; font: inherit; font-size: 14px; outline: none; padding: 14px; transition: border-color .2s ease; }
 .form-row input:focus, .form-row textarea:focus { border-color: #60b9ff; }
+.password-input-wrap { display: block; position: relative; }
+.password-input-wrap input { padding-right: 68px; }
+.password-toggle { background: transparent; border: 0; color: #60b9ff; cursor: pointer; font: inherit; font-size: 12px; padding: 8px; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.password-toggle:hover, .password-toggle:focus-visible { color: #a4d9ff; text-decoration: underline; text-underline-offset: 3px; }
 .form-row textarea { min-height: 135px; resize: vertical; }
 .contact-page form .button { border: 0; cursor: pointer; justify-content: center; margin-top: 4px; }
 .contact-page form .button:disabled { cursor: wait; opacity: .7; }
@@ -155,6 +159,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .auth-page { align-items: center; display: flex; flex-direction: column; text-align: center; }
 .auth-page > p { color: #9ba4b6; line-height: 1.7; max-width: 620px; text-align: center; width: 100%; }
 .auth-page .data-form { text-align: left; width: min(100%, 620px); }
+.auth-form-link { color: #60b9ff; }
+.auth-form-link:hover, .auth-form-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .data-form { background: #111925; border: 1px solid #202c3d; display: grid; gap: 18px; max-width: 620px; padding: 28px; }
 .data-form > p { margin: 0; }
 .data-form .form-row input, .data-form .form-row textarea { width: 100%; }

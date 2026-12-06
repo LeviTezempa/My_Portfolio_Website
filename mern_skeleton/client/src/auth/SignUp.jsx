@@ -6,6 +6,7 @@ import { useAuth } from "../lib/useAuth.js";
 export default function SignUp() {
   const { session } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -63,19 +64,30 @@ export default function SignUp() {
         </label>
         <label className="form-row">
           Password (at least 6 characters)
-          <input
-            type="password"
-            autoComplete="new-password"
-            minLength={6}
-            value={form.password}
-            onChange={(event) => setForm({ ...form, password: event.target.value })}
-            required
-          />
+          <span className="password-input-wrap">
+            <input
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              minLength={6}
+              value={form.password}
+              onChange={(event) => setForm({ ...form, password: event.target.value })}
+              required
+            />
+            <button
+              className="password-toggle"
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </span>
         </label>
         <button className="button button-primary" type="submit" disabled={submitting}>
           {submitting ? "Creating account..." : "Register"}
         </button>
-        <p>Already registered? <Link to="/signin">Sign in</Link>.</p>
+        <p>Already registered? <Link className="auth-form-link" to="/signin">Sign in</Link>.</p>
       </form>
     </main>
   );

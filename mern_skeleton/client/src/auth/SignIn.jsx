@@ -8,6 +8,7 @@ export default function SignIn({ entry = false, onViewAsGuest }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -59,19 +60,30 @@ export default function SignIn({ entry = false, onViewAsGuest }) {
         </label>
         <label className="form-row">
           Password
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={form.password}
-            onChange={(event) => setForm({ ...form, password: event.target.value })}
-            required
-          />
+          <span className="password-input-wrap">
+            <input
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              value={form.password}
+              onChange={(event) => setForm({ ...form, password: event.target.value })}
+              required
+            />
+            <button
+              className="password-toggle"
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </span>
         </label>
         <button className="button button-primary" type="submit" disabled={submitting}>
           {submitting ? "Signing in..." : "Sign in"}
         </button>
         <div className={entry ? "entry-form-options" : undefined}>
-          <p>Need an account? <Link to="/signup">Register</Link>.</p>
+          <p>Need an account? <Link className="auth-form-link" to="/signup">Register</Link>.</p>
           {entry && (
             <button
               className="entry-guest-button"
