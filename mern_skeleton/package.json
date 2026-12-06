@@ -14,7 +14,9 @@
     "lint:server": "eslint server config server.js",
     "seed:admin": "node ./server/seeds/seedAdmin.js",
     "seed:portfolio": "node ./server/seeds/seedPortfolioDefaults.js",
-    "test": "node --test"
+    "test": "node --test",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -36,6 +38,7 @@
   "devDependencies": {
     "@eslint/js": "^9.33.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "cypress": "^16.5.0",
     "eslint": "^9.33.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",

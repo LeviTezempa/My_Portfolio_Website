@@ -53,7 +53,7 @@ export default function Education() {
             })
             .catch((error) => {
                 if (!controller.signal.aborted) {
-                    setNotice(`${error.message} Showing the featured qualifications instead.`);
+                    console.error('Could not load qualifications:', error);
                 }
             });
 

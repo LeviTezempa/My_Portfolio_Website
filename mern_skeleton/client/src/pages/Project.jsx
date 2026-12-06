@@ -49,7 +49,7 @@ export default function Project() {
             })
             .catch((error) => {
                 if (!controller.signal.aborted) {
-                    setNotice(`${error.message} Showing the featured projects instead.`);
+                    console.error('Could not load projects:', error);
                 }
             });
 

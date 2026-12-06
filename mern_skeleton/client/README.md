@@ -44,6 +44,25 @@ Open the Vite URL (normally `http://localhost:5173`). The Vite development serve
 
 New registrations are assigned the `user` role. Sign in with the seeded admin account to see the Admin link and manage projects, education records, services, and contact messages. Regular users can view portfolio pages but cannot access admin operations.
 
+## Run Cypress End-to-End Tests
+
+From `mern_skeleton`, start the frontend in one terminal:
+
+```bash
+npm run client
+```
+
+In another terminal, run the Cypress test:
+
+```bash
+npm run cypress:run
+```
+
+The test visits the portfolio as a guest, checks the main pages, and submits a
+contact message against mocked API responses. Cypress saves the screenshot and
+video under `cypress/screenshots/` and `cypress/videos`. Run
+`npm run cypress:open` to use the interactive runner.
+
 ## Available Scripts
 
 ```bash
@@ -56,6 +75,8 @@ npm run lint:client   # Lint frontend only
 npm run seed:portfolio # Seed missing default portfolio content
 npm run test          # Run backend tests
 npm run build         # Build the frontend
+npm run cypress:run   # Run Cypress E2E tests
+npm run cypress:open  # Open Cypress interactively
 ```
 
 
